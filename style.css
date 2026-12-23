@@ -26,9 +26,7 @@ body {
     background-attachment: fixed;
     transition: filter 0.4s ease;
 }
-.SPark{width: 300px; height: 400px; display: flex; justify-content: flex-end; align-items: start; flex-direction: column;position: fixed;
-    bottom: 0;
-    left: 0; z-index: 2;}
+.SPark{width: 300px; height: 400px; display: flex; justify-content: flex-end; align-items: start; flex-direction: column;position: fixed; bottom: 0; left: 0; z-index: 2;}
 .butters{width: 300px; height: 400px;}
 .butters img{width: 100%; height: 100%;}
 

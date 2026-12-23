@@ -15,15 +15,6 @@
 }
 
 body {
-    min-height: 100vh;
-    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-    color: var(--text-main);
-    overflow-x: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 16px 60px;
-
     /* Твой фон: лёгкое затемнение для читаемости + картинка */
     background-color: #102a54;
     background-image:
@@ -35,6 +26,11 @@ body {
     background-attachment: fixed;
     transition: filter 0.4s ease;
 }
+.SPark{width: 300px; height: 400px; display: flex; justify-content: flex-end; align-items: start; flex-direction: column;position: fixed;
+    bottom: 0;
+    left: 0; z-index: 2;}
+.butters{width: 300px; height: 400px;}
+.butters img{width: 100%; height: 100%;}
 
 /* Режим вечеринки поверх картинки */
 body.party-mode {
@@ -144,12 +140,21 @@ body.party-mode {
     background: rgba(255, 255, 255, 0.9);
     border-top-left-radius: 50% 22px;
     border-top-right-radius: 50% 22px;
-    z-index: 2;
+    z-index: 1;
     box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.14);
 }
 
 /* Основная карточка открытки */
+.menu{min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px 60px;}
 .card {
+    
     position: relative;
     z-index: 3;
     max-width: 780px;

@@ -1,0 +1,344 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* ЗАМЕНИ "bg.jpg" на имя/путь своей картинки (например: url("./images/new-year.png")) */
+    --bg-image: url("SP.jpg");
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --text-main: #1b2230;
+    --accent-red: #d92b2b;
+    --accent-blue: #2155a3;
+    --accent-gold: #f2c922;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px 60px;
+
+    /* Твой фон: лёгкое затемнение для читаемости + картинка */
+    background-color: #102a54;
+    background-image:
+        linear-gradient(180deg, rgba(10, 20, 40, 0.35) 0%, rgba(10, 20, 40, 0.55) 100%),
+        var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: filter 0.4s ease;
+}
+
+/* Режим вечеринки поверх картинки */
+body.party-mode {
+    animation: partyFilter 2.2s infinite alternate linear;
+}
+
+@keyframes partyFilter {
+    0% {
+        filter: hue-rotate(0deg) saturate(1.4);
+    }
+
+    50% {
+        filter: hue-rotate(140deg) saturate(1.8);
+    }
+
+    100% {
+        filter: hue-rotate(290deg) saturate(1.5);
+    }
+}
+
+/* Контейнеры для снега и конфетти */
+#snow-container,
+#confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -12px;
+    background: #ffffff;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) translateX(25px);
+    }
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 14px;
+    top: -20px;
+    opacity: 0.95;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Гирлянда */
+.garland {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 10px 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.bulb {
+    width: 16px;
+    height: 22px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: #ff4d4d;
+    box-shadow: 0 0 14px currentColor;
+    animation: twinkle 1.2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.45;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* Сугроб внизу */
+.snow-ground {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.9);
+    border-top-left-radius: 50% 22px;
+    border-top-right-radius: 50% 22px;
+    z-index: 2;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.14);
+}
+
+/* Основная карточка открытки */
+.card {
+    position: relative;
+    z-index: 3;
+    max-width: 780px;
+    width: 100%;
+    background: var(--card-bg);
+    border: 5px solid #111;
+    border-radius: 26px;
+    padding: 28px 24px 30px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 10px 10px 0 #111;
+    text-align: center;
+    backdrop-filter: blur(6px);
+}
+
+.badge {
+    display: inline-block;
+    background: var(--accent-red);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 2px solid #111;
+    margin-bottom: 10px;
+}
+
+.card-header h1 {
+    font-size: clamp(28px, 4.5vw, 44px);
+    color: #111;
+    text-shadow: 2px 2px 0 var(--accent-gold);
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #3a475e;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+/* Таймер */
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.time-box {
+    background: #111;
+    color: #fff;
+    border-radius: 16px;
+    padding: 14px 8px;
+    box-shadow: 0 6px 0 var(--accent-blue);
+}
+
+.time-box span {
+    display: block;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 900;
+    color: var(--accent-gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.time-box small {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #d7e3ff;
+}
+
+/* Облачко с цитатой */
+.speech-bubble {
+    position: relative;
+    background: #fff9d6;
+    border: 3px solid #111;
+    border-radius: 18px;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 auto 18px;
+    max-width: 620px;
+    box-shadow: 4px 4px 0 #111;
+}
+
+/* Персонажи */
+.characters {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 14px;
+    margin: 12px 0 22px;
+    flex-wrap: wrap;
+}
+
+.character {
+    width: 112px;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    text-align: center;
+}
+
+.character:hover {
+    transform: translateY(-10px) rotate(-2deg);
+}
+
+.cartman {
+    width: 132px;
+}
+
+.char-name {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 800;
+    background: #111;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+/* Анимация «смерти» Кенни */
+.kenny.dead svg {
+    transform: rotate(90deg) translateY(15px);
+    opacity: 0.45;
+    filter: grayscale(100%);
+    transition: all 0.4s ease;
+}
+
+.kenny.dead .char-name {
+    background: var(--accent-red);
+}
+
+/* Кнопки управления */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn {
+    border: 3px solid #111;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #111;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #111;
+}
+
+.btn-primary {
+    background: #f2c922;
+    color: #111;
+}
+
+.btn-accent {
+    background: #d92b2b;
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #32b8d9;
+    color: #111;
+}
+
+.btn-dark {
+    background: #2155a3;
+    color: #fff;
+}
+
+/* Адаптив для телефонов */
+@media (max-width: 560px) {
+    .timer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .character {
+        width: 82px;
+    }
+
+    .cartman {
+        width: 96px;
+    }
+}
